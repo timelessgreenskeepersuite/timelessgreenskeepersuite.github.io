@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenskeeper Suite · Guest list</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#ede2c5; --cream2:#e4d6b4; --green:#2d493a; --green2:#3c523e; --muted:#5f6f63; --line:#2d493a; --gold:#a8874a; --red:#8a3b2e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--green); color:var(--green); font-family:'Archivo',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { padding:1px 12px 24px; }
+  .frame { max-width:560px; margin:22px auto; background:var(--cream); border:1.5px solid var(--cream); padding:6px; }
+  .frame-in { border:1px solid var(--line); padding:26px 22px 22px; }
+  .logo { display:block; width:100%; max-width:440px; margin:4px auto 8px; }
+  .rule { border:0; border-top:2px solid var(--line); margin:18px 0; }
+  .rule.thin { border-top-width:1px; }
+  h1,h2,h3,.caps { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; margin:0; }
+  h1 { font-size:26px; line-height:1.15; text-align:center; font-weight:600; }
+  h1 b { font-weight:700; }
+  h2 { font-size:18px; font-weight:600; margin-bottom:10px; }
+  p { margin:0 0 10px; line-height:1.45; }
+  .center { text-align:center; }
+  .sub { color:var(--muted); font-size:14px; }
+  .btn { display:block; width:100%; border:0; background:var(--green); color:var(--cream); font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:19px; padding:15px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.ghost { background:transparent; color:var(--green); border:1.5px solid var(--green); font-size:15px; padding:11px; }
+  .link { background:none; border:0; color:var(--muted); text-decoration:underline; font:inherit; font-size:14px; cursor:pointer; padding:6px; }
+  .err { color:var(--red); font-size:14px; min-height:20px; margin:8px 0 0; text-align:center; }
+  .footer { background:var(--green); color:var(--cream); text-align:center; padding:10px; font-family:'Oswald',sans-serif; letter-spacing:.12em; text-transform:uppercase; font-size:13px; margin-top:22px; }
+  .spinner { text-align:center; padding:60px 0; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+  input[type=tel], input[type=email], input[type=text], select { width:100%; font:inherit; font-size:17px; padding:12px; border:1.5px solid var(--green); background:#f5ecd5; color:var(--green); border-radius:0; }
+  input:focus, select:focus { outline:2px solid var(--gold); outline-offset:1px; }
+</style>
+<style>
+  .frame { max-width:860px; }
+  h1.list { font-size:30px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .stat { border:1.5px solid var(--green); padding:12px 6px; text-align:center; }
+  .stat .v { font-family:'Oswald',sans-serif; font-size:34px; font-weight:700; line-height:1; }
+  .stat .l { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; letter-spacing:.08em; margin-top:6px; }
+  .stat.dark { background:var(--green); color:var(--cream); }
+  .days7 { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .d7 { border:1px solid var(--green); text-align:center; padding:8px 2px; }
+  .d7 .t { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; }
+  .d7 .v { font-family:'Oswald',sans-serif; font-size:20px; font-weight:700; }
+  .d7 .v small { font-size:13px; font-weight:500; color:var(--muted); }
+  .d7.full { background:var(--green); color:var(--cream); }
+  .d7.full .v small { color:#cdbf98; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600; font-size:12px; letter-spacing:.05em; text-align:left; padding:7px 6px; border-bottom:2px solid var(--green); }
+  td { padding:7px 6px; border-bottom:1px solid rgba(45,73,58,.2); }
+  td.n, th.n { text-align:center; }
+  .section { margin-top:26px; }
+  .tabs { display:flex; border-bottom:2px solid var(--green); margin-bottom:12px; }
+  .tab { font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600; letter-spacing:.05em; padding:9px 14px; cursor:pointer; border:0; background:none; color:var(--green); font-size:15px; }
+  .tab.on { background:var(--green); color:var(--cream); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid2 input { font-size:16px; padding:11px; }
+  .note { border-left:3px solid var(--gold); background:#f3e8cc; padding:8px 10px; font-size:13px; margin:8px 0 0; }
+  textarea { width:100%; min-height:150px; font:inherit; font-size:15px; padding:12px; border:1.5px solid var(--green); background:#f5ecd5; color:var(--green); border-radius:0; resize:vertical; }
+  .gcard { border:1.5px solid var(--green); padding:12px 14px; margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+  .gname { font-weight:600; font-size:16px; }
+  .tag { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; letter-spacing:.06em; padding:3px 8px; border:1px solid var(--green); display:inline-block; margin-top:4px; }
+  .tag.ok { background:var(--green); color:var(--cream); }
+  .tag.dim { color:var(--muted); border-color:var(--muted); }
+  .acts { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .copy { border:1.5px solid var(--green); background:var(--green); color:var(--cream); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; letter-spacing:.05em; padding:8px 12px; cursor:pointer; }
+  .told { display:flex; align-items:center; gap:6px; font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; cursor:pointer; }
+  .told input { width:18px; height:18px; accent-color:#2d493a; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--green); color:var(--cream); padding:12px 18px; font-size:14px; display:none; z-index:9; max-width:90%; }
+  .toast.bad { background:var(--red); }
+  .muted { color:var(--muted); }
+  .hint { font-size:13px; color:var(--muted); margin:6px 0 10px; }
+  details summary { cursor:pointer; font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600; font-size:15px; }
+  .empty { padding:24px; text-align:center; color:var(--muted); font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+  @media (max-width:560px){ td,th{padding:7px 4px;} table{font-size:13px;} .stats{grid-template-columns:repeat(2,1fr);} .days7{grid-template-columns:repeat(4,1fr);} .grid2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="frame"><div class="frame-in">
+  <img class="logo" alt="Join Timeless in the Greenskeeper Suite" src="logo.png">
+  <hr class="rule">
+  <div id="app"><div class="spinner">Loading…</div></div>
+  <div class="footer">WM Phoenix Open · Feb 8–14, 2027</div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY = (/[?&]s=([A-Za-z0-9]+)/.exec(location.search) || [])[1] || '';
+var S = null, addTab = 'one', filter = '';
+var SK = 'wmpoSess_' + KEY, SESS = '';
+try { SESS = localStorage.getItem(SK) || ''; } catch(e) {}
+var PREVIEW = /[?&]preview=1/.test(location.search); // Timeless looking at a sponsor's page: uses the dashboard sign-in
+if (PREVIEW) { try { SESS = 'team' + (localStorage.getItem('wmpoTeam') || ''); } catch(e) { SESS = 'team'; } }
+function saveSess(v){ if (PREVIEW) return; SESS = v || ''; try { if(v) localStorage.setItem(SK, v); else localStorage.removeItem(SK); } catch(e) {} }
+var app = document.getElementById('app');
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+var API = 'https://script.google.com/macros/s/AKfycbyh9WuxJoJQsBrBwJcFVZ7Yw67qkci489Mxh9ZAcXL5AFdlursoF6paSQAzl2FKx8oC/exec';
+function call(fn){
+  var args=[].slice.call(arguments,1);
+  // credentials are left out on purpose: being signed in to several Google accounts can't get in the way
+  return fetch(API, { method:'POST', credentials:'omit', redirect:'follow', body:JSON.stringify({fn:fn, args:args}) })
+    .then(function(r){ if(!r.ok) throw new Error('Please try again.'); return r.json(); })
+    .then(function(r){ if(r.error) throw new Error(r.error); return r.value; });
+}
+function toast(m,bad){ var t=document.getElementById('toast'); t.textContent=m; t.className='toast'+(bad?' bad':''); t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){t.style.display='none';},bad?5000:2500); }
+function short(k){ if(k==='VAULT') return 'Vault Party'; var d=S.days.filter(function(x){return x.key===k;})[0]; return d?d.label:k; }
+
+function load(){
+  if(!KEY){ renderLogin(); return; }
+  call('sponsorData', KEY, SESS).then(function(r){
+      if(r.needCode && PREVIEW){ location.href='team'; return; }
+      if(r.needCode){ saveSess(''); renderCode(r.group); return; }
+      if(!r.ok){ renderLogin(true); return; }
+      S=r; render(); })
+    .catch(function(){ app.innerHTML='<p class="center">Something went wrong. Please refresh.</p>'; });
+}
+
+// ---------- lost link ----------
+function renderLogin(bad){
+  app.innerHTML = '<h1>Your guest list</h1>' +
+    '<p class="center sub" style="margin-top:8px">'+(bad?'That link isn’t active anymore. ':'')+'Enter your email and we’ll send your link.</p><div style="height:14px"></div>' +
+    '<input id="em" type="email" placeholder="you@company.com" style="text-align:center"><div style="height:10px"></div>' +
+    '<button class="btn" id="go">Send my link</button><p class="err" id="err"></p>';
+  document.getElementById('go').onclick=function(){
+    var e=document.getElementById('em').value.trim(), b=this;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){ document.getElementById('err').textContent='Please enter your email.'; return; }
+    b.disabled=true;
+    call('requestSponsorLink', e).then(function(){ app.innerHTML='<h1>Check your email</h1><p class="center sub" style="margin-top:8px">If that email is on our list, your link is on its way.</p>'; });
+  };
+}
+
+// ---------- one-time code ----------
+var codeEmail = '';
+function renderCode(group, step){
+  if(step!=='code'){
+    app.innerHTML = '<h1>'+esc(group||'Your')+' guest list</h1>' +
+      '<p class="center sub" style="margin-top:8px">Let’s confirm it’s you. Enter your email and we’ll send a 6-digit code.</p><div style="height:14px"></div>' +
+      '<input id="em" type="email" autocomplete="email" placeholder="you@company.com" style="text-align:center" value="'+esc(codeEmail)+'"><div style="height:10px"></div>' +
+      '<button class="btn" id="go">Email me a code</button><p class="err" id="err"></p>' +
+      '<p class="center sub" style="font-size:13px">Use the email Timeless has on file for '+esc(group||'your company')+'.</p>';
+    var go=document.getElementById('go');
+    go.onclick=function(){
+      var e=document.getElementById('em').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){ document.getElementById('err').textContent='Please enter your email.'; return; }
+      go.disabled=true; go.textContent='Sending…';
+      call('sponsorRequestCode', KEY, e).then(function(r){
+        if(!r.ok){ go.disabled=false; go.textContent='Email me a code'; document.getElementById('err').textContent=r.error; return; }
+        codeEmail=e; renderCode(group,'code');
+      });
+    };
+    return;
+  }
+  app.innerHTML = '<h1>Check your email</h1>' +
+    '<p class="center sub" style="margin-top:8px">If <b>'+esc(codeEmail)+'</b> is on file for '+esc(group||'this page')+', a 6-digit code is on its way.</p><div style="height:14px"></div>' +
+    '<input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="text-align:center;font-size:28px;letter-spacing:10px"><div style="height:10px"></div>' +
+    '<button class="btn" id="vf">Sign in</button><p class="err" id="err"></p>' +
+    '<p class="center"><button class="link" id="again">Send a new code</button> · <button class="link" id="other">Use a different email</button></p>';
+  var vf=document.getElementById('vf'), cd=document.getElementById('cd');
+  cd.focus();
+  var verify=function(){
+    var c=cd.value.replace(/\D/g,'');
+    if(c.length!==6){ document.getElementById('err').textContent='Enter the 6-digit code.'; return; }
+    vf.disabled=true; vf.textContent='Checking…';
+    call('sponsorVerifyCode', KEY, codeEmail, c).then(function(r){
+      if(!r.ok){ vf.disabled=false; vf.textContent='Sign in'; document.getElementById('err').textContent=r.error; return; }
+      saveSess(r.sess); load();
+    });
+  };
+  vf.onclick=verify;
+  cd.oninput=function(){ if(cd.value.replace(/\D/g,'').length===6) verify(); };
+  document.getElementById('again').onclick=function(){ call('sponsorRequestCode', KEY, codeEmail).then(function(r){ toast(r.ok?'New code sent':r.error, !r.ok); }); };
+  document.getElementById('other').onclick=function(){ codeEmail=''; renderCode(group); };
+}
+function needCodeAgain(){ saveSess(''); renderCode(S && S.group); }
+
+// ---------- main ----------
+function render(){
+  var t=S.totals, h='';
+  if(PREVIEW) h += '<p class="note" style="text-align:center;margin:0 0 14px">Preview: this is exactly what '+esc(S.group)+' sees after signing in. Changes you make here are real.</p>';
+  h += '<h1 class="list">'+esc(S.group)+' guest list</h1><div style="height:16px"></div>';
+  h += '<div class="stats"><div class="stat"><div class="v">'+t.guests+'</div><div class="l">Guests</div></div>' +
+       '<div class="stat"><div class="v">'+t.replied+'</div><div class="l">Replied</div></div>' +
+       '<div class="stat dark"><div class="v">'+t.confirmed+'</div><div class="l">Confirmed</div></div>' +
+       '<div class="stat"><div class="v">'+t.waiting+'</div><div class="l">Not replied yet</div></div></div>';
+
+  if(S.byCompany.length){
+    h += '<div class="section"><h2>By company</h2>'+companyTable(S.byCompany)+'</div>';
+  }
+  if(S.allByCompany.length){
+    h += '<div class="section"><details><summary>All sponsors · by company</summary><div style="height:8px"></div>'+companyTable(S.allByCompany)+'</details></div>';
+  }
+
+  h += '<div class="section"><h2>Your invite</h2><p class="hint">Send this same invite to all your guests. They add their name and email, then pick their days. Add their names below so we know they’re yours.</p>' +
+    '<div class="gcard"><div class="gname" style="word-break:break-all">'+esc(S.inviteLink.replace(/^https:\/\//,''))+'</div><div class="acts"><button class="copy" data-inv="1">Copy invite</button><button class="link" data-copy="'+esc(S.inviteLink)+'">Copy link</button></div></div>' +
+    '<p class="hint"><b>Copy invite</b> is for email. <b>Copy link</b> is for texts.</p></div>';
+
+  h += '<div class="section"><h2>Add guests</h2>';
+  if(S.closed) h += '<p class="muted">RSVPs are closed.</p>';
+  else {
+    h += '<div class="tabs"><button class="tab'+(addTab==='one'?' on':'')+'" data-tab="one">One guest</button><button class="tab'+(addTab==='paste'?' on':'')+'" data-tab="paste">Paste a list</button></div>';
+    if(addTab==='one'){
+      h += '<div class="grid2"><input type="text" id="f_name" placeholder="Name *"><input type="text" id="f_title" placeholder="Title"><input type="text" id="f_company" placeholder="Company" list="cos" autocomplete="off"><input id="f_email" type="email" placeholder="Email">' +
+        (S.isSponsor?'':'<input type="text" id="f_by" placeholder="Invited by">') + '</div><div id="coNote"></div><div style="height:10px"></div><button class="btn" id="addOne">Add guest</button>' +
+        '<datalist id="cos">'+S.companies.map(function(c){return '<option value="'+esc(c)+'">';}).join('')+'</datalist>';
+    } else {
+      h += '<p class="hint">One guest per line: <b>Name, Title, Company, Email</b>. You can also copy rows straight from a spreadsheet.</p>' +
+        '<textarea id="paste" placeholder="Jane Smith, CEO, Verano, jane@verano.com&#10;John Doe, VP Ops, Verano, john@verano.com"></textarea>' +
+        '<p class="hint" id="pv"></p><div id="pvNotes"></div><div style="height:10px"></div><button class="btn" id="addMany">Add these guests</button>';
+    }
+  }
+  h += '<p class="err" id="err"></p></div>';
+
+  h += '<div class="section"><h2>Your guests</h2><p class="hint">When Timeless confirms their days, your guests get an email automatically.</p>';
+  if(S.guests.length>6) h += '<input id="flt" type="text" placeholder="Search your list" value="'+esc(filter)+'" style="margin-bottom:10px">';
+  h += '<div id="list">'+listHtml()+'</div></div>';
+  h += '<p class="center sub" style="font-size:13px;margin-top:24px">Signed in as '+esc(S.signedInAs)+' · <button class="link" id="signout" style="font-size:13px">Sign out</button></p>';
+
+  app.innerHTML = h;
+  wire();
+}
+
+function companyTable(rows){
+  var h='<div style="overflow-x:auto"><table><tr><th>Company</th><th class="n">Guests</th><th class="n">Replied</th><th class="n">Confirmed</th><th class="n">No reply</th></tr>';
+  rows.forEach(function(r){ h+='<tr><td>'+esc(r.name)+'</td><td class="n">'+r.guests+'</td><td class="n">'+r.replied+'</td><td class="n">'+r.confirmed+'</td><td class="n">'+r.waiting+'</td></tr>'; });
+  return h+'</table></div>';
+}
+
+function listHtml(){
+  var q=filter.toLowerCase();
+  var list=S.guests.filter(function(g){ return !q || (g.name+' '+g.company).toLowerCase().indexOf(q)>=0; });
+  if(!list.length) return '<div class="empty">'+(S.guests.length?'No matches':'No guests yet. Add your first one above.')+'</div>';
+  return list.map(function(g){
+    var ok=g.approved.length>0;
+    var days = ok ? 'Confirmed: '+g.approved.map(short).join(', ') : (g.requested.length ? 'Asked for: '+g.requested.map(short).join(', ') : '');
+    return '<div class="gcard"><div><div class="gname">'+esc(g.name)+'</div><div class="muted" style="font-size:14px">'+esc([g.title,g.company].filter(String).join(', '))+'</div>' +
+      '<span class="tag '+(ok?'ok':(g.replied?'':'dim'))+'">'+esc(g.status)+'</span>'+(days?' <span class="muted" style="font-size:13px">'+esc(days)+'</span>':'')+'</div>' +
+      '<div class="acts">'+(ok&&g.emailed?'<span class="muted" style="font-size:13px">✓ Confirmation emailed</span>':'') +
+      '<button class="link" data-rm="'+g.token+'" data-nm="'+esc(g.name)+'">Remove</button></div></div>';
+  }).join('');
+}
+
+var STOP={inc:1,llc:1,ltd:1,corp:1,corporation:1,co:1,company:1,holdings:1,group:1,the:1};
+function normCo(n){ return String(n||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(w){return w&&!STOP[w];}).join(''); }
+function officialCo(n){ var k=normCo(n); for(var i=0;i<S.companies.length;i++){ if(normCo(S.companies[i])===k) return S.companies[i]; } return ''; }
+function headsUp(company){
+  var k=normCo(company), o=S.others[k], h='';
+  if(o) h+='<p class="note">Heads-up: '+o.count+' '+esc(o.name)+' guest'+(o.count>1?'s are':' is')+' already invited by other sponsors'+(o.topDay?' ('+esc(o.topDay)+' is most popular)':'')+'. Timeless will coordinate days.</p>';
+  return h;
+}
+
+function parsePaste(text){
+  var out=[];
+  text.split(/\r?\n/).forEach(function(line){
+    if(!line.trim()) return;
+    var parts = line.indexOf('\t')>=0 ? line.split('\t') : line.split(',');
+    parts = parts.map(function(x){ return x.trim(); });
+    var low = parts.join(' ').toLowerCase();
+    if(/^guest name|^name\b/.test(low) && low.indexOf('@')<0) return; // header row
+    var email = '', rest=[];
+    parts.forEach(function(p){ if(!email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p)) email=p; else rest.push(p); });
+    rest = rest.filter(function(x,i){ return x || i<3; });
+    if(!rest[0]) return;
+    out.push({ name:rest[0], title:rest[1]||'', company:rest[2]||'', email:email });
+  });
+  return out;
+}
+
+function wire(){
+  app.querySelectorAll('[data-tab]').forEach(function(b){ b.onclick=function(){ addTab=b.dataset.tab; render(); }; });
+  var so=document.getElementById('signout');
+  if(so) so.onclick=function(){ call('sponsorSignOut', SESS).then(function(){ saveSess(''); renderCode(S.group); }); };
+  var err=function(m){ var e=document.getElementById('err'); if(e) e.textContent=m||''; };
+  var done=function(r, btn, label){
+    btn.disabled=false; btn.textContent=label;
+    if(r.needCode){ needCodeAgain(); return; }
+    if(!r.ok){ err(r.error); return; }
+    if(r.skipped.length) toast((r.added?r.added+' added. ':'')+'Already on the list: '+r.skipped.join(', '), true);
+    else toast(r.added+' added');
+    load();
+  };
+  var fco=document.getElementById('f_company');
+  if(fco) fco.oninput=function(){
+    var off=officialCo(fco.value);
+    document.getElementById('coNote').innerHTML = headsUp(fco.value) + (fco.value.trim().length>2 && !off ? '<p class="note">New company. It’ll be added to the list.</p>' : '');
+  };
+  var one=document.getElementById('addOne');
+  if(one) one.onclick=function(){
+    var v=function(id){ var e=document.getElementById(id); return e?e.value.trim():''; };
+    if(!v('f_name')){ err('Add a name.'); return; }
+    if(v('f_email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f_email'))){ err('That email doesn’t look right.'); return; }
+    err(''); one.disabled=true; one.textContent='Adding…';
+    call('sponsorAddGuests', KEY, SESS, [{name:v('f_name'),title:v('f_title'),company:v('f_company'),email:v('f_email'),invitedBy:v('f_by')}])
+      .then(function(r){ done(r, one, 'Add guest'); }).catch(function(){ one.disabled=false; one.textContent='Add guest'; err('Couldn’t add. Try again.'); });
+  };
+  var ta=document.getElementById('paste'), pv=document.getElementById('pv'), many=document.getElementById('addMany');
+  if(ta){
+    ta.oninput=function(){
+      var n=parsePaste(ta.value); pv.textContent = n.length ? n.length+' guest'+(n.length>1?'s':'')+' found. First: '+n[0].name+(n[0].company?' ('+n[0].company+')':'') : '';
+      var seen={}, notes='';
+      n.forEach(function(r){ var k=normCo(r.company); if(k && !seen[k]){ seen[k]=1; notes+=headsUp(r.company); } });
+      document.getElementById('pvNotes').innerHTML=notes;
+    };
+    many.onclick=function(){
+      var rows=parsePaste(ta.value);
+      if(!rows.length){ err('Paste at least one name.'); return; }
+      err(''); many.disabled=true; many.textContent='Adding '+rows.length+'…';
+      call('sponsorAddGuests', KEY, SESS, rows).then(function(r){ done(r, many, 'Add these guests'); }).catch(function(){ many.disabled=false; many.textContent='Add these guests'; err('Couldn’t add. Try again.'); });
+    };
+  }
+  var flt=document.getElementById('flt');
+  if(flt) flt.oninput=function(){ filter=flt.value; document.getElementById('list').innerHTML=listHtml(); wireList(); };
+  wireList();
+}
+
+// "Copy invite": a ready-to-paste email (with a Pick my days button) the sponsor sends from their own email
+function inviteParts(){
+  var html='<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">' +
+    '<p>You’re invited to join us in the <b>Greenskeeper Suite</b> at the WM Phoenix Open, Feb 8–14, 2027. Tap below, add your name and email, and pick the days you’d like to come. Please reply ASAP.</p>' +
+    '<p><a href="'+esc(S.inviteUrl)+'" style="background:#2d493a;color:#ede2c5;text-decoration:none;padding:10px 18px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;display:inline-block">Pick my days</a></p>' +
+    '<p style="font-size:13px;color:#666">Once your days are confirmed, you’ll get a confirmation email.</p></div>';
+  var text='You’re invited to join us in the Greenskeeper Suite at the WM Phoenix Open, Feb 8–14, 2027. Add your name and email and pick your days here (please reply ASAP):\n'+S.inviteUrl+'\n\nOnce your days are confirmed, you’ll get a confirmation email.';
+  return {html:html, text:text};
+}
+function copyInvite(){
+  var p=inviteParts();
+  function viaSelect(){
+    var d=document.createElement('div'); d.contentEditable='true'; d.style.cssText='position:fixed;left:-9999px;top:0;';
+    d.innerHTML=p.html; document.body.appendChild(d);
+    var r=document.createRange(); r.selectNodeContents(d); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    sel.removeAllRanges(); d.parentNode.removeChild(d); return ok;
+  }
+  function fallback(){ if(!viaSelect()) prompt('Copy this invite and paste it into an email to your guest:', p.text); }
+  if(navigator.clipboard && window.ClipboardItem){
+    try{
+      return navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([p.html],{type:'text/html'}),'text/plain':new Blob([p.text],{type:'text/plain'})})]).catch(fallback);
+    }catch(e){}
+  }
+  fallback(); return Promise.resolve();
+}
+
+function wireList(){
+  app.querySelectorAll('[data-inv]').forEach(function(b){
+    b.onclick=function(){
+      copyInvite().then(function(){ b.textContent='Copied ✓'; toast('Invite copied. Paste it into an email to your guests. Subject idea: You’re invited to the Greenskeeper Suite'); setTimeout(function(){ b.textContent='Copy invite'; },2200); });
+    };
+  });
+  app.querySelectorAll('[data-copy]').forEach(function(b){
+    b.onclick=function(){ var t=b.dataset.copy;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){b.textContent='Copy link';},1800); })
+        .catch(function(){ prompt('Copy this link and send it to your guests:', t); }); };
+  });
+  app.querySelectorAll('[data-told]').forEach(function(c){
+    c.onchange=function(){ call('sponsorSetNotified', KEY, SESS, c.dataset.told, c.checked).then(function(r){ if(r.needCode) return needCodeAgain(); toast(c.checked?'Marked as told':'Unmarked'); }); };
+  });
+  app.querySelectorAll('[data-rm]').forEach(function(b){
+    b.onclick=function(){ if(!confirm('Remove '+b.dataset.nm+' from your list?')) return;
+      call('sponsorRemove', KEY, SESS, b.dataset.rm).then(function(r){ if(r.needCode) return needCodeAgain(); if(r.ok){ toast('Removed'); load(); } else toast(r.error,true); }); };
+  });
+}
+
+load();
+</script>
+</body>
+</html>

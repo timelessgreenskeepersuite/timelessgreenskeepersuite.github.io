@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenskeeper Suite · Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#ede2c5; --cream2:#e4d6b4; --green:#2d493a; --green2:#3c523e; --muted:#5f6f63; --line:#2d493a; --gold:#a8874a; --red:#8a3b2e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--green); color:var(--green); font-family:'Archivo',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { padding:1px 12px 24px; }
+  .frame { max-width:560px; margin:22px auto; background:var(--cream); border:1.5px solid var(--cream); padding:6px; }
+  .frame-in { border:1px solid var(--line); padding:26px 22px 22px; }
+  .logo { display:block; width:100%; max-width:440px; margin:4px auto 8px; }
+  .rule { border:0; border-top:2px solid var(--line); margin:18px 0; }
+  .rule.thin { border-top-width:1px; }
+  h1,h2,h3,.caps { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; margin:0; }
+  h1 { font-size:26px; line-height:1.15; text-align:center; font-weight:600; }
+  h1 b { font-weight:700; }
+  h2 { font-size:18px; font-weight:600; margin-bottom:10px; }
+  p { margin:0 0 10px; line-height:1.45; }
+  .center { text-align:center; }
+  .sub { color:var(--muted); font-size:14px; }
+  .btn { display:block; width:100%; border:0; background:var(--green); color:var(--cream); font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:19px; padding:15px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.ghost { background:transparent; color:var(--green); border:1.5px solid var(--green); font-size:15px; padding:11px; }
+  .link { background:none; border:0; color:var(--muted); text-decoration:underline; font:inherit; font-size:14px; cursor:pointer; padding:6px; }
+  .err { color:var(--red); font-size:14px; min-height:20px; margin:8px 0 0; text-align:center; }
+  .footer { background:var(--green); color:var(--cream); text-align:center; padding:10px; font-family:'Oswald',sans-serif; letter-spacing:.12em; text-transform:uppercase; font-size:13px; margin-top:22px; }
+  .spinner { text-align:center; padding:60px 0; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+  input[type=tel], input[type=email], input[type=text], select { width:100%; font:inherit; font-size:17px; padding:12px; border:1.5px solid var(--green); background:#f5ecd5; color:var(--green); border-radius:0; }
+  input:focus, select:focus { outline:2px solid var(--gold); outline-offset:1px; }
+</style>
+<style>
+  .frame { max-width:1180px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .top .logo { width:300px; margin:0; }
+  .who { display:flex; align-items:center; gap:8px; font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:14px; }
+  .who select { width:auto; font-size:15px; padding:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:.04em; text-align:left; padding:8px 6px; border-bottom:2px solid var(--green); white-space:nowrap; }
+  td { padding:8px 6px; border-bottom:1px solid rgba(45,73,58,.2); vertical-align:top; }
+  .seats td.n, .seats th.n { text-align:center; }
+  .big { font-family:'Oswald',sans-serif; font-size:20px; font-weight:700; }
+  .bar { height:6px; background:var(--cream2); margin-top:3px; }
+  .bar i { display:block; height:100%; background:var(--green); }
+  .full { color:var(--red); font-weight:600; }
+  .offbar { background:var(--red); color:#fff; padding:10px 14px; font-weight:600; margin:0 0 14px; text-align:center; }
+  .muted { color:var(--muted); }
+  .tabs { display:flex; gap:0; border-bottom:2px solid var(--green); margin:4px 0 14px; flex-wrap:wrap; }
+  .tab { font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600; letter-spacing:.05em; padding:10px 16px; cursor:pointer; border:0; background:none; color:var(--green); font-size:15px; }
+  .tab.on { background:var(--green); color:var(--cream); }
+  .card { border:1.5px solid var(--green); padding:12px 14px; margin-bottom:10px; display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap; }
+  .card .who2 b { font-size:16px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .chip { display:inline-flex; align-items:stretch; border:1.5px solid var(--green); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; }
+  .chip span { padding:6px 8px; }
+  .chip button { border:0; border-left:1.5px solid var(--green); background:none; color:var(--green); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; padding:6px 8px; cursor:pointer; }
+  .chip button.yes { background:var(--green); color:var(--cream); }
+  .chip.ok { background:var(--green); color:var(--cream); }
+  .chip.ok button { color:var(--cream); border-left-color:var(--cream); }
+  .chip.wl { border-style:dashed; color:var(--muted); }
+  .small-btn.ghost2 { background:none; color:var(--green); }
+  .pick { border:1.5px solid var(--green); background:none; color:var(--green); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; padding:7px 10px; cursor:pointer; }
+  .pick.on { background:var(--green); color:var(--cream); }
+  .chg { margin-top:10px; padding:10px 12px; border:1px dashed var(--green); }
+  .small-btn { border:1.5px solid var(--green); background:var(--green); color:var(--cream); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; padding:7px 12px; cursor:pointer; }
+  .flag { background:#c9a26a; color:#2d2010; font-size:11px; padding:2px 6px; font-family:'Oswald',sans-serif; text-transform:uppercase; margin-left:6px; }
+  .filters { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .filters input, .filters select { width:auto; font-size:14px; padding:8px; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--green); color:var(--cream); padding:12px 18px; font-size:14px; max-width:90%; display:none; z-index:9; }
+  .toast.bad { background:var(--red); }
+  .scroll { overflow-x:auto; }
+  .empty { padding:30px; text-align:center; color:var(--muted); font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+  .q { font-family:'Oswald',sans-serif; font-size:13px; color:var(--muted); margin-right:6px; }
+  .copy { font-size:12px; }
+  .acct { border:1.5px solid var(--green); margin-bottom:14px; }
+  .acct-h { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; padding:12px 14px; border-bottom:1px solid rgba(45,73,58,.25); }
+  .acct-h .nm { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:22px; font-weight:700; }
+  .acct-strip { display:grid; grid-template-columns:repeat(7,1fr); border-bottom:1px solid rgba(45,73,58,.25); }
+  .acct-strip div { text-align:center; padding:6px 2px; font-size:12px; border-right:1px solid rgba(45,73,58,.15); }
+  .acct-strip div:last-child { border-right:0; }
+  .acct-strip b { font-family:'Oswald',sans-serif; font-size:16px; display:block; }
+  .acct-strip .cd { background:var(--green); color:var(--cream); }
+  .acct-strip .cd .muted { color:#cdbf98; }
+  .acct-row { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:9px 14px; border-bottom:1px solid rgba(45,73,58,.12); align-items:center; }
+  .acct-row:last-child { border-bottom:0; }
+  .cdpill { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; background:var(--gold); color:#2d2010; padding:2px 7px; margin-left:6px; }
+  .lim input { width:64px !important; font-size:13px !important; padding:6px !important; }
+  .invite { border:1.5px solid var(--green); padding:10px 14px; margin-bottom:18px; display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+  .invite b { font-size:17px; word-break:break-all; }
+  .lim { font-size:13px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .acct-row.lim { justify-content:flex-start; gap:10px; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="frame-in">
+  <div class="top">
+    <img class="logo" alt="Greenskeeper Suite" src="logo.png">
+    <div class="who" id="whoBar" style="display:none"><span id="whoName"></span>
+      <button class="link" id="refresh">Refresh</button><button class="link" id="signout">Sign out</button>
+    </div>
+  </div>
+  <hr class="rule">
+  <div id="app"><div class="spinner">Loading…</div></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY = '';
+try { KEY = localStorage.getItem('wmpoTeam') || ''; } catch(e){}
+function saveKey(v){ KEY = v || ''; try { if(v) localStorage.setItem('wmpoTeam', v); else localStorage.removeItem('wmpoTeam'); } catch(e){} }
+var A = null, tab = 'needs', busy = false;
+var CHG = {}; // token -> {dayKey:true} while an approver is picking different days
+var app = document.getElementById('app'), whoSel = { value:'', focus:function(){} };
+document.getElementById('signout').onclick = function(){ call('sponsorSignOut', KEY).catch(function(){}); saveKey(''); signIn(); };
+document.getElementById('refresh').onclick = load;
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+var API = 'https://script.google.com/macros/s/AKfycbyh9WuxJoJQsBrBwJcFVZ7Yw67qkci489Mxh9ZAcXL5AFdlursoF6paSQAzl2FKx8oC/exec';
+function call(fn){
+  var args=[].slice.call(arguments,1);
+  // credentials are left out on purpose: being signed in to several Google accounts can't get in the way
+  return fetch(API, { method:'POST', credentials:'omit', redirect:'follow', body:JSON.stringify({fn:fn, args:args}) })
+    .then(function(r){ if(!r.ok) throw new Error('Please try again.'); return r.json(); })
+    .then(function(r){ if(r.error) throw new Error(r.error); return r.value; });
+}
+function toast(msg,bad){ var t=document.getElementById('toast'); t.textContent=msg; t.className='toast'+(bad?' bad':''); t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){t.style.display='none';}, bad?6000:2500); }
+function short(k){ if(k==='VAULT') return 'Vault'; var d=A.days.filter(function(x){return x.key===k;})[0]; return d?d.label:k; }
+function niceDate(d){ var p=String(d).split('-'); var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(p[1])-1]; return m?m+' '+Number(p[2]):d; }
+function ago(ts){ if(!ts) return ''; var m=Math.round((Date.now()-ts)/60000); if(m<60) return m+'m ago'; var h=Math.round(m/60); if(h<48) return h+'h ago'; return Math.round(h/24)+'d ago'; }
+
+// ---------- sign in: 6-digit code by email ----------
+var email = '';
+function okMail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function signIn(step){
+  document.getElementById('whoBar').style.display='none';
+  var box=function(h){ app.innerHTML='<div style="max-width:420px;margin:30px auto">'+h+'</div>'; };
+  if(step!=='code'){
+    box('<h1>Dashboard</h1><p class="center sub" style="margin-top:8px">Enter your work email and we’ll send a 6-digit code.</p><div style="height:12px"></div><input id="em" type="email" autocomplete="email" placeholder="you@timelessrefinery.com" style="text-align:center" value="'+esc(email)+'"><div style="height:10px"></div><button class="btn" id="go">Email me a code</button><p class="err" id="err"></p>');
+    var em=document.getElementById('em'), go=document.getElementById('go'), err=document.getElementById('err');
+    go.onclick=function(){
+      email=em.value.trim(); if(!okMail(email)){ err.textContent='Please enter your email.'; return; }
+      go.disabled=true; go.textContent='Sending…';
+      call('teamRequestCode', email).then(function(r){ if(!r.ok) throw new Error(r.error); signIn('code'); }).catch(function(e){ err.textContent=e.message; go.disabled=false; go.textContent='Email me a code'; });
+    };
+    em.onkeydown=function(e){ if(e.key==='Enter') go.click(); };
+    return;
+  }
+  box('<h1>Check your email</h1><p class="center sub" style="margin-top:8px">If <b>'+esc(email)+'</b> is on the team list, a 6-digit code is on its way.</p><div style="height:12px"></div><input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="text-align:center;font-size:28px;letter-spacing:10px"><div style="height:10px"></div><button class="btn" id="vf">Sign in</button><p class="err" id="err"></p><p class="center"><button class="link" id="again">Start over</button></p>');
+  var cd=document.getElementById('cd'), vf=document.getElementById('vf');
+  var verify=function(){
+    var c=cd.value.replace(/\D/g,''); if(vf.disabled) return; if(c.length!==6){ document.getElementById('err').textContent='Enter the 6-digit code.'; return; }
+    vf.disabled=true; vf.textContent='Checking…';
+    call('teamVerifyCode', email, c).then(function(r){ if(!r.ok) throw new Error(r.error); saveKey(r.sess); app.innerHTML='<div class="spinner">Loading…</div>'; load(); })
+      .catch(function(e){ vf.disabled=false; vf.textContent='Sign in'; document.getElementById('err').textContent=e.message; });
+  };
+  cd.focus(); vf.onclick=verify; cd.oninput=function(){ if(cd.value.replace(/\D/g,'').length===6) verify(); };
+  document.getElementById('again').onclick=function(){ signIn(); };
+}
+
+function load(){
+  if(!KEY){ signIn(); return; }
+  call('adminData', KEY).then(function(r){ A=r; whoSel.value=r.me; document.getElementById('whoName').textContent='Signed in as '+r.me; document.getElementById('whoBar').style.display=''; render(); }).catch(function(e){
+    if(e.message==='signin'){ saveKey(''); signIn(); return; }
+    app.innerHTML='<div class="empty">Couldn’t load. '+esc(e.message||e)+'</div>'; });
+}
+
+function render(){
+  var y = window.scrollY;
+  app.innerHTML = inviteHtml() + seatsHtml() + tabsHtml() + '<div id="body"></div>';
+  app.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){ tab=b.dataset.t; render(); }; });
+  wireCopy(app);
+  var body=document.getElementById('body');
+  if(tab==='needs') body.innerHTML = needsHtml();
+  if(tab==='wait') body.innerHTML = waitHtml();
+  if(tab==='all') { body.innerHTML = allHtml(); wireFilters(); }
+  if(tab==='acct') { body.innerHTML = acctHtml(); wireAcct(body); }
+  if(tab==='ours') { body.innerHTML = oursHtml(); wireOurs(body); }
+  if(tab==='pages') { loadPages(body); return window.scrollTo(0,y); }
+  wireActions(body);
+  window.scrollTo(0,y);
+}
+
+// ---- the one invite link ----
+function inviteHtml(){
+  return '<div class="invite"><div><span class="muted">Invite link, the same for everyone</span><br><b>'+esc(A.inviteLink.replace(/^https:\/\//,''))+'</b></div><div class="chips"><button class="small-btn" data-copy="'+esc(A.inviteLink)+'">Copy link</button><button class="small-btn ghost2" data-open="'+esc(A.inviteUrl)+'">Open</button></div></div>';
+}
+function wireCopy(root){
+  root.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ window.open(b.dataset.open,'_blank'); }; });
+  root.querySelectorAll('[data-copy]').forEach(function(b){
+    b.onclick=function(){ var t=b.dataset.copy; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Link copied');}).catch(function(){ prompt('Copy this link:', t); }); };
+  });
+}
+
+// ---- signed up but not on the list: match to someone, keep, or remove ----
+function nk(s){ return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function dist(a,b){ var p=[],i,j; for(j=0;j<=b.length;j++) p[j]=j; for(i=1;i<=a.length;i++){ var d=p[0]; p[0]=i; for(j=1;j<=b.length;j++){ var t=p[j]; p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1)); d=t; } } return p[b.length]; }
+function likely(g,x){
+  var a=nk(g.name).split(' '), b=nk(x.name).split(' '), al=a[a.length-1], bl=b[b.length-1], s=0;
+  if(dist(nk(g.name),nk(x.name))<=2) s+=5;
+  if(a[0]===b[0]) s += b.length===1 || bl.length===1 && bl===al[0] ? 4 : 0;
+  if(b.length>1 && al===bl) s += a[0].slice(0,2)===b[0].slice(0,2) ? 4 : 1;
+  if(b.length>1 && b.indexOf(a[0])>0 && bl===a[0]) s+=2;
+  if(s && nk(g.company) && nk(g.company).slice(0,4)===nk(x.company).slice(0,4)) s+=3;
+  return s;
+}
+function matchPanel(g){
+  if(!g.notOnList) return '';
+  var open=A.guests.filter(function(x){ return !x.firstReply && !x.notOnList && x.token!==g.token; });
+  var lab=function(x){ return esc(x.name+(x.company?', '+x.company:'')+' ('+x.group+')'); };
+  var opt=function(x){ return '<option value="'+x.token+'">'+lab(x)+'</option>'; };
+  var sure=open.filter(function(x){ return (g.maybe||[]).indexOf(x.token)>=0; });
+  var best=sure.length?sure:open.map(function(x){ return [likely(g,x),x]; }).filter(function(p){ return p[0]>=3; }).sort(function(p,q){ return q[0]-p[0]; }).slice(0,5).map(function(p){ return p[1]; });
+  return '<div class="chg" style="width:100%"><div class="muted" style="font-size:13px;margin-bottom:8px">'+(g.checkName?(g.email?'Signed up with <b>'+esc(g.email)+'</b>. ':''):'<b>Not on the list.</b> ')+(best.length?'Could this be '+best.map(lab).join(' or ')+'?':'If this is someone you already have under a different name, match them.')+'</div><div class="chips">' +
+    sure.map(function(x){ return '<button class="small-btn" data-my="'+x.token+'" data-mf="'+g.token+'" data-nm="'+lab(x)+'">Yes, it’s '+lab(x)+'</button>'; }).join('') +
+    '<select data-ms="'+g.token+'" style="width:auto;max-width:100%;font-size:14px;padding:8px"><option value="">Match to someone on the list…</option>'+(best.length?'<optgroup label="Likely">'+best.map(opt).join('')+'</optgroup>':'')+'<optgroup label="Everyone who hasn’t replied">'+open.slice().sort(function(x,y){return String(x.name).localeCompare(y.name);}).map(opt).join('')+'</optgroup></select>' +
+    '<button class="small-btn'+(sure.length?' ghost2':'')+'" data-mk="'+g.token+'">'+(sure.length?'Someone new, keep':'New guest, keep')+'</button><button class="small-btn ghost2" data-mr="'+g.token+'" data-nm="'+esc(g.name)+'">Remove</button></div></div>';
+}
+function wireMatch(root){
+  var done=function(msg){ return function(r){ busy=false; if(!r.ok) toast(r.error,true); else toast(msg(r)); load(); }; };
+  var bad=function(e){ busy=false; toast(e.message||String(e),true); load(); };
+  root.querySelectorAll('[data-ms]').forEach(function(s){ s.onchange=function(){
+    if(!s.value) return; var name=s.options[s.selectedIndex].text;
+    if(!confirm('Move this reply to '+name+'?')){ s.value=''; return; }
+    busy=true; s.disabled=true; call('adminMatch', KEY, s.dataset.ms, s.value).then(done(function(){ return 'Matched'; })).catch(bad); }; });
+  root.querySelectorAll('[data-my]').forEach(function(b){ b.onclick=function(){ busy=true; b.disabled=true; call('adminMatch', KEY, b.dataset.mf, b.dataset.my).then(done(function(r){ return 'Matched. The list now says '+r.name; })).catch(bad); }; });
+  root.querySelectorAll('[data-mk]').forEach(function(b){ b.onclick=function(){ busy=true; b.disabled=true; call('adminKeepNew', KEY, b.dataset.mk).then(done(function(){ return 'Kept as a new guest'; })).catch(bad); }; });
+  root.querySelectorAll('[data-mr]').forEach(function(b){ b.onclick=function(){ if(!confirm('Remove '+b.dataset.nm+'? They won’t be told.')) return; busy=true; b.disabled=true; call('adminRemoveGuest', KEY, b.dataset.mr).then(done(function(){ return 'Removed'; })).catch(bad); }; });
+}
+
+// ---- seats overview ----
+function seatsHtml(){
+  var s=A.settings, c=A.counts;
+  var pendingBy={}; A.guests.forEach(function(g){ g.pending.forEach(function(k){ pendingBy[k]=(pendingBy[k]||0)+1; }); });
+  var groups=A.groups;
+  var h=(s.emailsOn?'':'<p class="offbar">Emails are OFF. Nothing goes out to guests, sponsors or approvers. To turn on: RSVP Settings › Emails on › Yes.</p>')+'<h2>Where we stand'+(s.closed?' · <span class="full">RSVPs closed</span>':' · <span class="muted" style="font-size:14px;text-transform:none;font-family:\'Archivo\',sans-serif">RSVPs close '+esc(niceDate(s.deadline))+'</span>')+'</h2><div class="scroll"><table class="seats"><tr><th>Day</th><th class="n">Approved</th><th class="n">Open</th><th class="n">Waiting</th>';
+  groups.forEach(function(g){ h+='<th class="n">'+esc(g.group)+'</th>'; });
+  h+='</tr>';
+  A.days.forEach(function(d){
+    var used=c.suite[d.key]||0, open=s.suite-used, pct=Math.min(100,Math.round(used/s.suite*100));
+    h+='<tr><td><b>'+d.label+'</b></td><td class="n"><span class="big">'+used+'</span><span class="muted">/'+s.suite+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></td>' +
+       '<td class="n'+(open<=0?' full':'')+'">'+open+'</td><td class="n">'+(pendingBy[d.key]||'<span class="muted">0</span>')+'</td>';
+    groups.forEach(function(g){
+      var n = c.sponsor[g.group+'|'+d.key]||0;
+      var cap = g.capGroup==='Sponsors' ? s.perSponsor : s.groupCaps[g.capGroup];
+      var full = cap!=null && n>=cap;
+      h+='<td class="n'+(full?' full':'')+'">'+n+(cap!=null?'<span class="muted">/'+cap+'</span>':'')+'</td>';
+    });
+    h+='</tr>';
+  });
+  h+='<tr><td><b>Vault Party</b></td><td class="n"><span class="big">'+c.vault+'</span></td><td class="n">–</td><td class="n">'+(pendingBy.VAULT||'<span class="muted">0</span>')+'</td><td colspan="'+groups.length+'" class="muted">Separate from suite seats</td></tr>';
+  h+='</table></div><div style="height:18px"></div>';
+  return h;
+}
+
+function tabsHtml(){
+  var needs=A.guests.filter(function(g){return g.pending.length||g.checkName;}).length;
+  var wl=A.guests.filter(function(g){return g.waitlisted.length;}).length;
+  return '<div class="tabs"><button class="tab'+(tab==='needs'?' on':'')+'" data-t="needs">Needs approval ('+needs+')</button>' +
+    '<button class="tab'+(tab==='wait'?' on':'')+'" data-t="wait">Waitlist ('+wl+')</button>' +
+    '<button class="tab'+(tab==='acct'?' on':'')+'" data-t="acct">Accounts ('+accounts().filter(function(a){return a.groups.length>1;}).length+' shared)</button>' +
+    '<button class="tab'+(tab==='all'?' on':'')+'" data-t="all">Everyone ('+A.guests.length+')</button>' +
+    '<button class="tab'+(tab==='ours'?' on':'')+'" data-t="ours">Our guests</button>' +
+    '<button class="tab'+(tab==='pages'?' on':'')+'" data-t="pages">Sponsor pages</button></div>';
+}
+
+function guestLine(g){
+  return '<div class="who2"><b>'+esc(g.name)+'</b>'+(g.checkName?'<span class="flag">Confirm who this is</span>':g.notOnList?'<span class="flag">Not on the list</span>':'')+(g.dupe?'<span class="flag">Possible duplicate</span>':'')+'<br><span class="muted">'+esc([g.title,g.company].filter(String).join(', '))+'</span><br>' +
+    '<span class="muted">'+esc(g.group)+(g.invitedBy?' · invited by '+esc(g.invitedBy):'')+(g.firstReply?' · requested '+ago(g.firstReply):'')+'</span></div>';
+}
+
+// ---- change days: confirm different days than the guest asked for ----
+function chgBtn(g){ return CHG[g.token]?'':'<button class="small-btn ghost2" data-chg="'+g.token+'">Change days</button>'; }
+function chgPanel(g){
+  var sel=CHG[g.token]; if(!sel) return '';
+  var keys=A.days.map(function(d){return d.key;}).concat(['VAULT']);
+  return '<div class="chg"><div class="muted" style="font-size:13px;margin-bottom:8px">Pick the days to confirm for '+esc(g.name)+' (they can be different from what they asked for). They’ll get a “Your days have changed” email showing what they asked for and what we’re offering instead.</div><div class="chips">' +
+    keys.map(function(k){ return '<button class="pick'+(sel[k]?' on':'')+'" data-pt="'+g.token+'" data-pk="'+k+'">'+short(k)+'</button>'; }).join('') +
+    '</div><div class="chips" style="margin-top:10px"><button class="small-btn" data-chgok="'+g.token+'">Confirm these days</button><button class="small-btn ghost2" data-chgx="'+g.token+'">Cancel</button></div></div>';
+}
+
+// ---- needs approval ----
+function needsHtml(){
+  var list=A.guests.filter(function(g){return g.pending.length||g.checkName;}).sort(function(a,b){return a.firstReply-b.firstReply;});
+  if(!list.length) return '<div class="empty">All caught up. Nothing waiting.</div>';
+  return list.map(function(g){
+    var chips = g.approved.map(function(k){ return '<span class="chip ok"><span>✓ '+short(k)+'</span><button data-a="undo" data-t="'+g.token+'" data-k="'+k+'">Undo</button></span>'; }).join('') +
+      g.pending.map(function(k){ return '<span class="chip"><span>'+short(k)+'</span><button class="yes" data-a="approve" data-t="'+g.token+'" data-k="'+k+'">Approve</button><button data-a="waitlist" data-t="'+g.token+'" data-k="'+k+'">Waitlist</button></span>'; }).join('') +
+      g.waitlisted.map(function(k){ return '<span class="chip wl"><span>'+short(k)+' · waitlist</span></span>'; }).join('');
+    return '<div class="card">'+guestLine(g)+'<div class="chips">'+chips+(g.pending.length>1?'<button class="small-btn" data-a="approve" data-t="'+g.token+'" data-k="'+g.pending.join(',')+'">Approve all</button>':'')+chgBtn(g)+'</div>'+chgPanel(g)+matchPanel(g)+'</div>';
+  }).join('');
+}
+
+// ---- waitlist, by day, first come first served ----
+function waitHtml(){
+  var keys=A.days.map(function(d){return d.key;}).concat(['VAULT']), h='', any=false, shown={};
+  keys.forEach(function(k){
+    var q=A.guests.filter(function(g){return g.waitlisted.indexOf(k)>=0;}).sort(function(a,b){return a.firstReply-b.firstReply;});
+    if(!q.length) return; any=true;
+    h+='<h2 style="margin-top:14px">'+short(k)+'</h2>';
+    q.forEach(function(g,i){
+      h+='<div class="card">'+'<div style="display:flex;gap:10px"><span class="q">#'+(i+1)+'</span>'+guestLine(g)+'</div><div class="chips"><span class="chip"><span>'+short(k)+'</span><button class="yes" data-a="approve" data-t="'+g.token+'" data-k="'+k+'">Approve</button><button data-a="undo" data-t="'+g.token+'" data-k="'+k+'">Remove from waitlist</button></span>'+(shown[g.token]?'':chgBtn(g))+'</div>'+(shown[g.token]?'':chgPanel(g))+'</div>'; shown[g.token]=1;
+    });
+  });
+  return any ? '<p class="muted">First come, first served: whoever asked first is at the top. When a seat opens you’ll get an email naming who’s next.</p>'+h : '<div class="empty">No one on the waitlist.</div>';
+}
+
+// ---- accounts (companies across all groups) ----
+var AF={q:'', shared:true};
+function accounts(){
+  var m={};
+  A.guests.forEach(function(g){
+    var k=g.co||'(No company)';
+    var a=m[k]||(m[k]={name:k, guests:[], groupCount:{}});
+    a.guests.push(g); a.groupCount[g.group]=(a.groupCount[g.group]||0)+1;
+  });
+  return Object.keys(m).map(function(k){ var a=m[k]; a.groups=Object.keys(a.groupCount); return a; })
+    .sort(function(x,y){ return (x.name==='(No company)')-(y.name==='(No company)') || y.guests.length-x.guests.length || x.name.localeCompare(y.name); });
+}
+function acctHtml(){
+  var q=AF.q.toLowerCase();
+  var list=accounts().filter(function(a){ return (!AF.shared || a.groups.length>1) && (!q || a.name.toLowerCase().indexOf(q)>=0); });
+  var h='<p class="muted">Every company across all sponsors and groups, so you can group people from the same company on the same days. Guests see how many people from their company picked each day (counts only), which nudges them to pick the same day.</p>' +
+    '<div class="filters"><input id="aq" type="text" placeholder="Search company" value="'+esc(AF.q)+'"><label style="display:flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="ash"'+(AF.shared?' checked':'')+'> Only companies with guests from 2+ groups</label></div>';
+  if(!list.length) return h+'<div class="empty">'+(AF.shared?'No shared companies yet':'No companies')+'</div>';
+  list.forEach(function(a){
+    var req={}, conf={};
+    a.guests.forEach(function(g){ g.requested.forEach(function(k){ req[k]=(req[k]||0)+1; }); g.approved.forEach(function(k){ conf[k]=(conf[k]||0)+1; }); });
+    var best=null; A.days.forEach(function(d){ if(req[d.key] && (!best || req[d.key]>req[best])) best=d.key; });
+    var split=a.groups.map(function(gr){ return esc(gr)+' '+a.groupCount[gr]; }).join(', ');
+    h+='<div class="acct"><div class="acct-h"><div><span class="nm">'+esc(a.name)+'</span>'+(best?'<span class="cdpill">Most asked: '+esc(short(best))+'</span>':'')+
+      '<br><span class="muted">'+a.guests.length+' guest'+(a.guests.length>1?'s':'')+' · '+split+'</span></div>';
+    h+='</div><div class="acct-strip">';
+    A.days.forEach(function(d){
+      h+='<div class="'+(best===d.key?'cd':'')+'"><span class="muted">'+d.label+'</span><b>'+(conf[d.key]||0)+'</b><span class="muted">'+(req[d.key]||0)+' asked</span></div>';
+    });
+    h+='</div>';
+    a.guests.slice().sort(function(x,y){return x.firstReply-y.firstReply;}).forEach(function(g){
+      var chips = g.approved.map(function(k){ return '<span class="chip ok"><span>✓ '+short(k)+'</span><button data-a="undo" data-t="'+g.token+'" data-k="'+k+'">Undo</button></span>'; }).join('') +
+        g.pending.map(function(k){ return '<span class="chip"'+(best===k?' style="outline:2px solid var(--gold)"':'')+'><span>'+short(k)+'</span><button class="yes" data-a="approve" data-t="'+g.token+'" data-k="'+k+'">Approve</button><button data-a="waitlist" data-t="'+g.token+'" data-k="'+k+'">Waitlist</button></span>'; }).join('') +
+        g.waitlisted.map(function(k){ return '<span class="chip wl"><span>'+short(k)+' · waitlist</span></span>'; }).join('');
+      h+='<div class="acct-row"><div><b>'+esc(g.name)+'</b>'+(g.dupe?'<span class="flag">Dup?</span>':'')+' <span class="muted">· '+esc(g.title||'')+' · '+esc(g.group)+' · '+esc(g.status)+'</span></div><div class="chips">'+(chips||'<span class="muted" style="font-size:13px">No days requested yet</span>')+'</div></div>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+function wireAcct(body){
+  var aq=document.getElementById('aq');
+  aq.oninput=function(){ AF.q=aq.value; var pos=aq.selectionStart; render(); var n=document.getElementById('aq'); n.focus(); n.setSelectionRange(pos,pos); };
+  document.getElementById('ash').onchange=function(e){ AF.shared=e.target.checked; render(); };
+}
+
+// ---- our guests: Timeless Internal + Giveaway Winners ----
+var O={group:'', mode:'one'};
+function internalGroups(){ return A.groups.filter(function(g){return g.type==='Internal';}).map(function(g){return g.group;}); }
+function parseList(text){
+  var out=[];
+  text.split(/\r?\n/).forEach(function(line){
+    if(!line.trim()) return;
+    var parts=(line.indexOf('\t')>=0?line.split('\t'):line.split(',')).map(function(x){return x.trim();});
+    var low=parts.join(' ').toLowerCase();
+    if(/^guest name|^name\b/.test(low) && low.indexOf('@')<0) return;
+    var email='', rest=[];
+    parts.forEach(function(p){ if(!email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p)) email=p; else rest.push(p); });
+    if(!rest[0]) return;
+    out.push({name:rest[0], title:rest[1]||'', company:rest[2]||'', email:email});
+  });
+  return out;
+}
+function oursHtml(){
+  var groups=internalGroups(); if(!O.group) O.group=groups[0]||'';
+  var list=A.guests.filter(function(g){ return groups.indexOf(g.group)>=0; }).sort(function(a,b){ return String(a.group).localeCompare(b.group) || String(a.name).localeCompare(b.name); });
+  var notSent=list.filter(function(g){ return !g.inviteSent && g.email; });
+  var h='<p class="muted">Add Timeless Internal and Giveaway Winners guests here, then email them the invite or text them the link at the top of this page. They add their name and email, pick their days, and get a confirmation email once approved. People on your suite invite list show up here by themselves.</p>';
+  h+='<div class="filters"><select id="og">'+groups.map(function(g){return '<option'+(O.group===g?' selected':'')+'>'+esc(g)+'</option>';}).join('')+'</select>' +
+    '<button class="tab'+(O.mode==='one'?' on':'')+'" data-om="one" style="font-size:13px;padding:8px 12px">One guest</button><button class="tab'+(O.mode==='paste'?' on':'')+'" data-om="paste" style="font-size:13px;padding:8px 12px">Paste a list</button></div>';
+  if(O.mode==='one') h+='<div class="filters"><input type="text" id="o_name" placeholder="Name *"><input type="text" id="o_title" placeholder="Title"><input type="text" id="o_company" placeholder="Company"><input type="text" id="o_email" placeholder="Email (needed to send the invite)" style="min-width:260px"><input type="text" id="o_by" placeholder="Invited by"><button class="small-btn" id="o_add">Add guest</button></div>';
+  else h+='<textarea id="o_paste" placeholder="One per line: Name, Title, Company, Email" style="width:100%;min-height:110px;font:inherit;font-size:14px;padding:10px;border:1.5px solid var(--green);background:#f5ecd5;color:var(--green)"></textarea><div class="filters" style="margin-top:8px"><span class="muted" id="o_pv"></span><button class="small-btn" id="o_addmany">Add these guests</button></div>';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px"><h2 style="margin:0">'+list.length+' guests</h2>'+(notSent.length?'<button class="small-btn" id="o_sendall">Email invites to '+notSent.length+' not yet invited</button>':'')+'</div>';
+  if(!list.length) return h+'<div class="empty">No guests yet</div>';
+  h+='<div class="scroll"><table><tr><th>Guest</th><th>Group</th><th>Status</th><th>Approved</th><th>Invite</th><th></th></tr>';
+  list.forEach(function(g){
+    h+='<tr><td><b>'+esc(g.name)+'</b>'+(g.dupe?'<span class="flag">Dup?</span>':'')+'<br><span class="muted">'+esc([g.title,g.company].filter(String).join(', '))+(g.email?' · '+esc(g.email):'')+'</span></td><td>'+esc(g.group)+'</td><td>'+esc(g.status)+'</td>' +
+      '<td>'+g.approved.map(short).join(', ')+(g.emailed?'<br><span class="muted" style="font-size:12px">✓ Confirmation emailed</span>':'')+'</td>' +
+      '<td>'+(g.inviteSent?'<span class="muted">Sent '+ago(g.inviteSent)+'</span>':(g.email?'':'<span class="muted">No email</span>'))+'</td>' +
+      '<td style="white-space:nowrap">'+(g.email?'<button class="small-btn" data-oinv="'+g.token+'">'+(g.inviteSent?'Resend':'Email invite')+'</button> ':'')+'<button class="link copy" data-orm="'+g.token+'" data-nm="'+esc(g.name)+'">Remove</button></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function wireOurs(body){
+  var og=document.getElementById('og'); if(og) og.onchange=function(){ O.group=og.value; };
+  body.querySelectorAll('[data-om]').forEach(function(b){ b.onclick=function(){ O.mode=b.dataset.om; render(); }; });
+  var addDone=function(r,btn,label){ busy=false; btn.disabled=false; btn.textContent=label;
+    if(!r.ok){ toast(r.error,true); return; }
+    toast(r.added+' added'+(r.skipped.length?'. Already on the list: '+r.skipped.join(', '):''), r.skipped.length>0); load(); };
+  var one=document.getElementById('o_add');
+  if(one) one.onclick=function(){
+    var v=function(id){ return document.getElementById(id).value.trim(); };
+    if(!v('o_name')){ toast('Add a name',true); return; }
+    busy=true; one.disabled=true; one.textContent='Adding…';
+    call('adminAddGuests', KEY, O.group, [{name:v('o_name'),title:v('o_title'),company:v('o_company'),email:v('o_email'),invitedBy:v('o_by')}]).then(function(r){ addDone(r,one,'Add guest'); }).catch(function(e){ busy=false; one.disabled=false; one.textContent='Add guest'; toast(e.message||String(e),true); });
+  };
+  var ta=document.getElementById('o_paste'), many=document.getElementById('o_addmany');
+  if(ta){
+    ta.oninput=function(){ var n=parseList(ta.value); document.getElementById('o_pv').textContent=n.length?n.length+' found':''; };
+    many.onclick=function(){ var rows=parseList(ta.value); if(!rows.length){ toast('Paste at least one name',true); return; }
+      busy=true; many.disabled=true; many.textContent='Adding '+rows.length+'…';
+      call('adminAddGuests', KEY, O.group, rows).then(function(r){ addDone(r,many,'Add these guests'); }).catch(function(e){ busy=false; many.disabled=false; many.textContent='Add these guests'; toast(e.message||String(e),true); }); };
+  }
+  var sendInv=function(tokens,btn){ busy=true; btn.disabled=true;
+    call('adminEmailInvites', KEY, tokens).then(function(r){ busy=false; toast(r.sent+' invite'+(r.sent===1?'':'s')+' sent'+(r.skipped.length?'. No email for: '+r.skipped.join(', '):'')); load(); })
+      .catch(function(e){ busy=false; btn.disabled=false; toast(e.message||String(e),true); }); };
+  body.querySelectorAll('[data-oinv]').forEach(function(b){ b.onclick=function(){ sendInv([b.dataset.oinv], b); }; });
+  var all=document.getElementById('o_sendall');
+  if(all) all.onclick=function(){
+    var groups=internalGroups();
+    var t=A.guests.filter(function(g){ return groups.indexOf(g.group)>=0 && !g.inviteSent && g.email; }).map(function(g){ return g.token; });
+    if(!confirm('Email invites to '+t.length+' guests?')) return; sendInv(t, all); };
+  body.querySelectorAll('[data-orm]').forEach(function(b){ b.onclick=function(){
+    if(!confirm('Remove '+b.dataset.nm+'?')) return;
+    call('adminRemoveGuest', KEY, b.dataset.orm).then(function(r){ if(r.ok){ toast('Removed'); load(); } else toast(r.error,true); }); }; });
+}
+
+// ---- everyone ----
+var F={q:'',group:'',status:''};
+function allHtml(){
+  var statuses=['No reply yet','Requested','Approved','Partially approved','Waitlisted','Declined',"Can't make it",'No reply'];
+  var h='<div class="filters"><input id="fq" type="text" placeholder="Search name or company" value="'+esc(F.q)+'"><select id="fg"><option value="">All groups</option>'+A.groups.map(function(g){return '<option'+(F.group===g.group?' selected':'')+'>'+esc(g.group)+'</option>';}).join('')+'</select>' +
+    '<select id="fs"><option value="">All statuses</option>'+statuses.map(function(s){return '<option'+(F.status===s?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select></div>';
+  var q=F.q.toLowerCase();
+  var list=A.guests.filter(function(g){
+    return (!F.group||g.group===F.group)&&(!F.status||g.status===F.status)&&(!q||(g.name+' '+g.company).toLowerCase().indexOf(q)>=0);
+  }).sort(function(a,b){ return a.group===b.group ? String(a.name).localeCompare(b.name) : String(a.group).localeCompare(b.group); });
+  h+='<div class="scroll"><table><tr><th>Guest</th><th>Group</th><th>Status</th><th>Requested</th><th>Approved</th><th>Email</th><th>Told?</th><th></th></tr>';
+  list.forEach(function(g){
+    h+='<tr><td><b>'+esc(g.name)+'</b>'+(g.checkName?'<span class="flag">Confirm who this is</span>':g.notOnList?'<span class="flag">Not on the list</span>':'')+(g.dupe?'<span class="flag">Dup?</span>':'')+'<br><span class="muted">'+esc(g.company)+'</span></td><td>'+esc(g.group)+'</td><td>'+esc(g.status)+'</td>' +
+      '<td>'+g.requested.map(short).join(', ')+'</td><td>'+g.approved.map(short).join(', ')+(g.change?'<br><span class="flag">Changed</span> <span class="muted">asked for '+g.change.asked.map(short).join(', ')+(g.changeTold?' · emailed':' · email pending')+'</span>':'')+'</td><td>'+esc(g.email)+'</td><td>'+(g.notified?'✓':'')+'</td>' +
+      '<td>'+(g.declined?'':'<button class="link" data-chg="'+g.token+'">Change days</button>')+'</td></tr>' +
+      (CHG[g.token]?'<tr><td colspan="8">'+chgPanel(g)+'</td></tr>':'');
+  });
+  h+='</table></div>'+(list.length?'':'<div class="empty">No matches</div>');
+  return h;
+}
+function wireFilters(){
+  var fq=document.getElementById('fq');
+  fq.oninput=function(){ F.q=fq.value; var pos=fq.selectionStart; render(); var n=document.getElementById('fq'); n.focus(); n.setSelectionRange(pos,pos); };
+  document.getElementById('fg').onchange=function(e){ F.group=e.target.value; render(); };
+  document.getElementById('fs').onchange=function(e){ F.status=e.target.value; render(); };
+}
+
+function wireActions(root){
+  function guestBy(t){ return A.guests.filter(function(x){ return x.token===t; })[0]; }
+  root.querySelectorAll('[data-chg]').forEach(function(b){ b.onclick=function(){ var g=guestBy(b.dataset.chg); if(!g) return; var s={}; g.approved.concat(g.pending,g.waitlisted).forEach(function(k){ s[k]=true; }); CHG[g.token]=s; render(); }; });
+  root.querySelectorAll('[data-pk]').forEach(function(b){ b.onclick=function(){ var s=CHG[b.dataset.pt]; if(!s) return; s[b.dataset.pk]=!s[b.dataset.pk]; render(); }; });
+  root.querySelectorAll('[data-chgx]').forEach(function(b){ b.onclick=function(){ delete CHG[b.dataset.chgx]; render(); }; });
+  root.querySelectorAll('[data-chgok]').forEach(function(b){
+    b.onclick=function(){
+      if(!whoSel.value){ toast('Pick your name at the top first', true); whoSel.focus(); return; }
+      var t=b.dataset.chgok, s=CHG[t]||{}, keys=Object.keys(s).filter(function(k){ return s[k]; });
+      if(!keys.length){ toast('Pick at least one day', true); return; }
+      busy=true; b.disabled=true;
+      call('adminAction', KEY, t, 'change', keys, whoSel.value).then(function(r){
+        busy=false;
+        if(!r.ok) { toast(r.error, true); b.disabled=false; return; }
+        delete CHG[t]; toast('Days confirmed. Their confirmation email goes out in a few minutes.'); load();
+      }).catch(function(e){ busy=false; b.disabled=false; toast('Error: '+(e.message||e), true); });
+    };
+  });
+  root.querySelectorAll('[data-a]').forEach(function(b){
+    b.onclick=function(){
+      if(!whoSel.value){ toast('Pick your name at the top first', true); whoSel.focus(); return; }
+      busy=true; b.disabled=true;
+      call('adminAction', KEY, b.dataset.t, b.dataset.a, b.dataset.k.split(','), whoSel.value).then(function(r){
+        busy=false;
+        if(!r.ok) toast(r.error, true);
+        else if(r.problems && r.problems.length) toast('Not approved, moved to waitlist: '+r.problems.join('; '), true);
+        else toast(b.dataset.a==='approve'?'Approved':'Saved');
+        load();
+      }).catch(function(e){ busy=false; toast('Error: '+(e.message||e), true); load(); });
+    };
+  });
+  wireCopy(root); wireMatch(root);
+}
+
+// ---- sponsor pages ----
+function loadPages(body){
+  body.innerHTML='<div class="empty">Loading…</div>';
+  call('adminSponsorPages', KEY).then(function(list){
+    var h='<p class="muted">Each group gets its own page to add guests and get the invite. Add the emails of the people who should manage it, then click <b>Send invite</b>. They get an email with their link. Anyone listed here can also get their link re-sent from the page.</p>' +
+      '<div class="scroll"><table><tr><th>Group</th><th style="width:45%">Who can manage it (emails)</th><th></th></tr>';
+    list.forEach(function(p,i){
+      h+='<tr><td><b>'+esc(p.group)+'</b></td><td><input type="text" id="m'+i+'" value="'+esc(p.managers.join(', '))+'" placeholder="name@company.com, other@company.com" style="font-size:14px;padding:8px"></td>' +
+        '<td style="white-space:nowrap"><button class="small-btn" data-pa="save" data-g="'+esc(p.group)+'" data-i="'+i+'">Save</button> ' +
+        '<button class="small-btn" data-pa="invite" data-g="'+esc(p.group)+'" data-i="'+i+'">Send invite</button> ' +
+        '<button class="link copy" data-copy="'+esc(p.link)+'">Copy link</button> <button class="link copy" data-preview="'+esc(p.preview)+'">Preview</button> <button class="link copy" data-pa="reset" data-g="'+esc(p.group)+'">Reset link</button></td></tr>';
+    });
+    body.innerHTML=h+'</table></div>';
+    wireActions(body);
+    body.querySelectorAll('[data-preview]').forEach(function(b){ b.onclick=function(){ window.open(b.dataset.preview, '_blank'); }; });
+    body.querySelectorAll('[data-pa]').forEach(function(b){
+      b.onclick=function(){
+        var g=b.dataset.g, a=b.dataset.pa, inp=document.getElementById('m'+b.dataset.i);
+        if(a==='reset' && !confirm('Reset the '+g+' link? The old link stops working right away. You’ll need to send a new invite.')) return;
+        b.disabled=true;
+        var save = inp ? call('adminSetManagers', KEY, g, inp.value) : Promise.resolve({ok:true});
+        save.then(function(r){
+          if(!r.ok) throw new Error(r.error);
+          if(a==='save') return {ok:true,msg:'Saved'};
+          if(a==='invite') return call('adminSendInvite', KEY, g).then(function(x){ if(!x.ok) throw new Error(x.error); return {ok:true,msg:'Invite sent to '+x.sent}; });
+          if(a==='reset') return call('adminResetLink', KEY, g).then(function(){ return {ok:true,msg:'Link reset'}; });
+        }).then(function(r){ toast(r.msg); loadPages(body); }).catch(function(e){ b.disabled=false; toast(e.message||String(e), true); });
+      };
+    });
+  });
+}
+
+setInterval(function(){ if(!busy && tab!=='pages' && tab!=='ours' && document.visibilityState==='visible' && !document.activeElement.matches('input,select')) load(); }, 60000);
+load();
+</script>
+</body>
+</html>
