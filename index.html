@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenskeeper Suite RSVP</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="You’re invited. WM Phoenix Open, Feb 8–14, 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You’re invited: Greenskeeper Suite">
+<meta property="og:site_name" content="Timeless">
+<meta property="og:description" content="WM Phoenix Open, Feb 8–14, 2027. Tap to pick your days.">
+<meta property="og:url" content="https://timelessgreenskeepersuite.github.io/">
+<meta property="og:image" content="https://timelessgreenskeepersuite.github.io/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#ede2c5; --cream2:#e4d6b4; --green:#2d493a; --green2:#3c523e; --muted:#5f6f63; --line:#2d493a; --gold:#a8874a; --red:#8a3b2e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--green); color:var(--green); font-family:'Archivo',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { padding:1px 12px 24px; }
+  .frame { max-width:560px; margin:22px auto; background:var(--cream); border:1.5px solid var(--cream); padding:6px; }
+  .frame-in { border:1px solid var(--line); padding:26px 22px 22px; }
+  .logo { display:block; width:100%; max-width:440px; margin:4px auto 8px; }
+  .rule { border:0; border-top:2px solid var(--line); margin:18px 0; }
+  .rule.thin { border-top-width:1px; }
+  h1,h2,h3,.caps { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; margin:0; }
+  h1 { font-size:26px; line-height:1.15; text-align:center; font-weight:600; }
+  h1 b { font-weight:700; }
+  h2 { font-size:18px; font-weight:600; margin-bottom:10px; }
+  p { margin:0 0 10px; line-height:1.45; }
+  .center { text-align:center; }
+  .sub { color:var(--muted); font-size:14px; }
+  .btn { display:block; width:100%; border:0; background:var(--green); color:var(--cream); font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:19px; padding:15px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.ghost { background:transparent; color:var(--green); border:1.5px solid var(--green); font-size:15px; padding:11px; }
+  .link { background:none; border:0; color:var(--muted); text-decoration:underline; font:inherit; font-size:14px; cursor:pointer; padding:6px; }
+  .err { color:var(--red); font-size:14px; min-height:20px; margin:8px 0 0; text-align:center; }
+  .footer { background:var(--green); color:var(--cream); text-align:center; padding:10px; font-family:'Oswald',sans-serif; letter-spacing:.12em; text-transform:uppercase; font-size:13px; margin-top:22px; }
+  .spinner { text-align:center; padding:60px 0; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+  input[type=tel], input[type=email], input[type=text], select { width:100%; font:inherit; font-size:17px; padding:12px; border:1.5px solid var(--green); background:#f5ecd5; color:var(--green); border-radius:0; }
+  input:focus, select:focus { outline:2px solid var(--gold); outline-offset:1px; }
+</style>
+<style>
+  .days { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .day { border:1.5px solid var(--green); background:transparent; color:var(--green); padding:12px 8px; text-align:center; cursor:pointer; font-family:'Oswald',sans-serif; text-transform:uppercase; user-select:none; -webkit-tap-highlight-color:transparent; }
+  .day .d { font-size:13px; letter-spacing:.08em; font-weight:500; }
+  .day .n { font-size:24px; font-weight:700; line-height:1.1; }
+  .day.on { background:var(--green); color:var(--cream); }
+  .day.locked { background:var(--green); color:var(--cream); cursor:default; position:relative; }
+  .day.locked::after { content:'Confirmed'; display:block; font-size:11px; letter-spacing:.1em; color:#cdbf98; }
+  .day .w { font-size:11px; letter-spacing:.08em; color:var(--muted); font-weight:500; margin-top:2px; }
+  .day.wl { border-style:dashed; }
+  .day.on .w { color:#cdbf98; }
+  .day .w.co { color:var(--gold); font-weight:600; }
+  .day.on .w.co { color:#e7c98c; }
+  .day.vault, .day[data-k=SUN] { grid-column:1 / -1; }
+  .day.vault .n { font-size:20px; }
+  .status-list { list-style:none; padding:0; margin:0; }
+  .status-list li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid rgba(45,73,58,.25); }
+  .status-list .when { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:19px; font-weight:600; }
+  .tag { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; letter-spacing:.08em; padding:4px 8px; border:1px solid var(--green); white-space:nowrap; }
+  .tag.ok { background:var(--green); color:var(--cream); }
+  .tag.wait { color:var(--muted); border-color:var(--muted); }
+  .tag.new { color:#8a2b1d; border:2px solid #8a2b1d; font-weight:600; margin-right:6px; }
+  .changed { border:2px solid #8a2b1d; background:#f6eedb; padding:14px 16px; margin:14px 0 4px; text-align:center; font-size:15px; line-height:1.55; }
+  .changed .hd { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#8a2b1d; font-weight:600; margin-bottom:6px; }
+  .row-r { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
+  .gap { height:14px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .brands { display:block; width:100%; max-width:520px; margin:6px auto 0; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="frame-in">
+  <img class="logo" alt="Join Timeless in the Greenskeeper Suite" src="logo.png">
+  <hr class="rule">
+  <div id="app"><div class="spinner">Loading…</div></div>
+  <hr class="rule thin" style="margin-top:26px">
+  <img class="brands" alt="WYLD, grön, Timeless, Surfside, Smithers" src="sponsors.png">
+  <div class="footer">WM Phoenix Open · Feb 8–14, 2027</div>
+</div></div>
+
+<script>
+// This page only shows the form. Names, days and approvals are kept in the Timeless RSVP system, which this talks to.
+var API = 'https://script.google.com/macros/s/AKfycbyh9WuxJoJQsBrBwJcFVZ7Yw67qkci489Mxh9ZAcXL5AFdlursoF6paSQAzl2FKx8oC/exec';
+var TOKEN = (/[?&]t=([A-Za-z0-9]+)/.exec(location.search) || [])[1] || '', CLOSED = false;
+var J = null; // {first,last,email,host,company} while signing up with the shared invite link
+var S = null, picked = {}, editing = false;
+var app = document.getElementById('app');
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function call(fn){
+  var args=[].slice.call(arguments,1);
+  // credentials are left out on purpose: being signed in to several Google accounts can't get in the way
+  return fetch(API, { method:'POST', credentials:'omit', redirect:'follow', body:JSON.stringify({fn:fn, args:args}) })
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(r){ if(r.error) throw new Error(r.error); return r.value; });
+}
+function lbl(k){ if(k==='VAULT') return 'Vault Party · Thu 2/11'; var d=S.days.filter(function(x){return x.key===k;})[0]; return d?d.long:k; }
+
+// ---------- shared invite link: who are you? ----------
+function okMail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function renderJoin(){
+  J = J || {first:'',last:'',email:''};
+  app.innerHTML = '<h1>'+(CLOSED?'RSVPs are closed':'You’re invited')+'</h1>' +
+    '<p class="center sub" style="margin-top:8px">'+(CLOSED?'Already replied? Add your name and email and we’ll send you your days.':'Add your name and email, then pick the days you’d like to come.')+'</p><div class="gap"></div>' +
+    '<div class="two"><input id="jf" type="text" autocomplete="given-name" placeholder="First name" value="'+esc(J.first)+'"><input id="jl" type="text" autocomplete="family-name" placeholder="Last name" value="'+esc(J.last)+'"></div>' +
+    '<div style="height:8px"></div><input id="je" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Email" value="'+esc(J.email)+'">' +
+    '<div class="gap"></div><button class="btn" id="go">'+(CLOSED?'Send my days':'Pick my days')+'</button><p class="err" id="err"></p>';
+  document.getElementById('go').onclick=function(){
+    var v=function(id){ return document.getElementById(id).value.trim(); };
+    J={first:v('jf'),last:v('jl'),email:v('je')};
+    var err=document.getElementById('err');
+    if(!J.first||!J.last){ err.textContent='Please add your first and last name.'; return; }
+    if(!okMail(J.email)){ err.textContent='Please add your email.'; return; }
+    lookUp(this,'Pick my days');
+  };
+}
+function lookUp(btn,label){
+  var err=document.getElementById('err'); err.textContent=''; btn.disabled=true; btn.textContent='One moment…';
+  call('guestJoin', J, false).then(function(r){ if(!r.ok){ err.textContent=r.error; btn.disabled=false; btn.textContent=label; return; } joined(r); })
+    .catch(function(e){ console.error('lookup: '+(e&&e.message||e)); err.textContent='Something went wrong. Please try again.'; btn.disabled=false; btn.textContent=label; });
+}
+function joined(r){
+  window.scrollTo(0,0);
+  if(r.step==='host') return renderHost(r.hosts);
+  if(r.step==='days'){ S=r.view; S.firstName=J.first; S.email=J.email; return renderForm(); }
+  if(r.step==='done'){ TOKEN=r.token; S=r.view; J=null; return render(); }
+  if(r.step==='bye'){ app.innerHTML='<h1>Sorry we’ll miss you</h1><p class="center sub" style="margin-top:10px">Thanks for letting us know.</p>'; return; }
+  if(r.step==='closed'){ app.innerHTML='<h1>RSVPs are closed</h1><p class="center sub" style="margin-top:10px">Questions? Email dub@timelessrefinery.com.</p>'; return; }
+  app.innerHTML='<h1>We already have your reply</h1><p class="center sub" style="margin-top:10px">We just emailed you a link to see or change your days. It went to the email you used the first time.</p><p class="center sub">Didn’t get it, or this isn’t you? Email dub@timelessrefinery.com.</p>';
+}
+function renderHost(hosts){
+  app.innerHTML='<h1>Who invited you, '+esc(J.first)+'?</h1><p class="center sub" style="margin-top:8px">One quick thing before you pick your days.</p><div class="gap"></div>' +
+    '<select id="jh"><option value="">Who invited you?</option>'+hosts.map(function(h){return '<option>'+esc(h)+'</option>';}).join('')+'</select>' +
+    '<div style="height:8px"></div><input id="jc" type="text" autocomplete="organization" placeholder="Your company"><div class="gap"></div><button class="btn" id="go">Next</button><p class="err" id="err"></p>' +
+    '<p class="center"><button class="link" id="back">Fix my name or email</button></p>';
+  document.getElementById('back').onclick=renderJoin;
+  document.getElementById('go').onclick=function(){
+    J.host=document.getElementById('jh').value; J.company=document.getElementById('jc').value.trim();
+    if(!J.host){ document.getElementById('err').textContent='Please pick who invited you.'; return; }
+    lookUp(this,'Next');
+  };
+}
+function sendJoin(extra,btn,label){
+  var err=document.getElementById('err'), p={first:J.first,last:J.last,email:J.email,host:J.host,company:J.company};
+  Object.keys(extra).forEach(function(k){ p[k]=extra[k]; });
+  btn.disabled=true; if(label) btn.textContent='Sending…';
+  call('guestJoin', p, true).then(function(r){ if(!r.ok){ err.textContent=r.error; btn.disabled=false; if(label) btn.textContent=label; return; } joined(r); })
+    .catch(function(){ err.textContent='Couldn’t send. Please try again.'; btn.disabled=false; if(label) btn.textContent=label; });
+}
+
+function load(){
+  if(!TOKEN){
+    renderJoin();
+    call('siteInfo').then(function(i){ if(i.closed && J && !document.getElementById('jf').value){ CLOSED=true; renderJoin(); } }).catch(function(){});
+    return;
+  }
+  call('getGuest', TOKEN).then(function(r){ S=r; render(); }).catch(function(){ app.innerHTML='<p class="center">Something went wrong. Please refresh.</p>'; });
+}
+
+function render(){
+  if(!S || !S.ok){ app.innerHTML='<h1>Link not found</h1><p class="center sub" style="margin-top:10px">Please check with the person who sent it to you.</p>'; return; }
+  if(S.declined && !editing) return renderDeclined();
+  if(S.replied && !editing) return renderStatus();
+  if(S.closed) return renderStatus();
+  renderForm();
+}
+
+function renderForm(){
+  picked = {};
+  S.requested.forEach(function(k){ if(S.approved.indexOf(k)<0) picked[k]=1; });
+  var h = '<h1>You’re invited, ' + esc(S.firstName) + '</h1>' +
+    '<p class="center sub" style="margin-top:8px">' + (S.host ? 'Guest of <b>' + esc(S.host) + '</b> · ' : '') + 'Tap the days you’d like to come</p>' +
+    '<div class="gap"></div><div class="days">';
+  S.days.forEach(function(d){
+    var p=d.label.split(' ');
+    var locked = S.approved.indexOf(d.key)>=0;
+    var wl = !locked && S.full && S.full[d.key];
+    var mates = (S.colleagues||{})[d.key];
+    h += '<div class="day'+(locked?' locked':'')+(wl?' wl':'')+(picked[d.key]?' on':'')+'" data-k="'+d.key+'"><div class="d">'+p[0]+'</div><div class="n">'+p[1]+'</div>'+(mates?'<div class="w co">'+mates+' from '+esc(S.coName)+'</div>':'')+(wl?'<div class="w">Waitlist only</div>':'')+'</div>';
+  });
+  var vLocked = S.approved.indexOf('VAULT')>=0;
+  var vWl = !vLocked && S.full && S.full.VAULT;
+  h += '<div class="day vault'+(vLocked?' locked':'')+(vWl?' wl':'')+(picked.VAULT?' on':'')+'" data-k="VAULT"><div class="d">Thursday 2/11 · Evening</div><div class="n">Timeless Vault Party</div>'+((S.colleagues||{}).VAULT?'<div class="w co">'+S.colleagues.VAULT+' from '+esc(S.coName)+'</div>':'')+(vWl?'<div class="w">Waitlist only</div>':'')+'</div>';
+  h += '</div><div class="gap"></div>' +
+    (J ? '<p class="center sub">We’ll email you at <b>'+esc(J.email)+'</b> · <button class="link" id="back">Change</button></p>' : '<h2 class="center">Your email</h2><input id="email" style="text-align:center" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@company.com" value="'+esc(S.email)+'">') +
+    '<div class="gap"></div><button class="btn" id="send">Request my days</button>' +
+    '<p class="err" id="err"></p>' +
+    '<p class="center sub" style="margin:4px 0 0">Please reply ASAP. We’ll confirm your days.</p>' +
+    '<p class="center" style="margin-top:6px"><button class="link" id="no">I can’t make it</button>' + (editing?' · <button class="link" id="cancel">Cancel</button>':'') + '</p>';
+  app.innerHTML = h;
+  app.querySelectorAll('.day').forEach(function(el){
+    el.onclick = function(){ var k=el.dataset.k; if(S.approved.indexOf(k)>=0) return; if(picked[k]) delete picked[k]; else picked[k]=1; el.classList.toggle('on'); };
+  });
+  document.getElementById('send').onclick = send;
+  document.getElementById('no').onclick = declineAll;
+  var bk=document.getElementById('back'); if(bk) bk.onclick=renderJoin;
+  var c=document.getElementById('cancel'); if(c) c.onclick=function(){ editing=false; render(); };
+}
+
+function send(){
+  var btn=document.getElementById('send'), err=document.getElementById('err');
+  var days=Object.keys(picked), email=J?J.email:document.getElementById('email').value.trim();
+  err.textContent='';
+  if(!days.length && !S.approved.length){ err.textContent='Tap at least one day.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Please add your email.'; return; }
+  if(J) return sendJoin({days:days}, btn, 'Request my days');
+  btn.disabled=true; btn.textContent='Sending…';
+  call('submitRequest', TOKEN, days, email).then(function(r){
+    if(!r.ok){ err.textContent=r.error; btn.disabled=false; btn.textContent='Request my days'; return; }
+    S=r; editing=false; render(); window.scrollTo(0,0);
+  }).catch(function(){ err.textContent='Couldn’t send. Please try again.'; btn.disabled=false; btn.textContent='Request my days'; });
+}
+
+function declineAll(){
+  if(!confirm('Let your host know you can’t make it?')) return;
+  if(J) return sendJoin({no:true}, document.getElementById('no'));
+  call('declineInvite', TOKEN).then(function(r){ S=r; editing=false; render(); });
+}
+
+function renderStatus(){
+  var keys = S.requested.slice();
+  var allDone = keys.length && keys.every(function(k){ return S.approved.indexOf(k)>=0; });
+  var ch = S.change;
+  var h = '<h1>' + (ch ? 'Your days have changed, ' : (allDone ? 'You’re confirmed, ' : 'Thanks, ')) + esc(S.firstName) + '</h1>';
+  if(!keys.length){
+    h += '<p class="center sub" style="margin-top:10px">RSVPs are closed. Please reach out to ' + esc(S.host || 'us') + ' with any questions.</p>';
+    app.innerHTML = h; return;
+  }
+  if(ch){
+    h += '<div class="changed"><div class="hd">Heads up: we changed your days</div>You asked for <b>'+ch.asked.map(lbl).map(esc).join(', ')+'</b>.' +
+      (ch.notGiven.length ? ' We couldn’t fit <b>'+ch.notGiven.map(lbl).map(esc).join(', ')+'</b>' + (ch.added.length ? ', so we’ve confirmed you for <b>'+ch.added.map(lbl).map(esc).join(', ')+'</b> instead.' : '.') + (ch.notGiven.some(function(k){return S.waitlisted.indexOf(k)>=0;}) ? ' You’re on the waitlist for '+(ch.notGiven.length>1?'those':'that day')+' and we’ll email you if a seat opens.' : '') : ' We’ve also confirmed you for <b>'+ch.added.map(lbl).map(esc).join(', ')+'</b>.') +
+      '<br><span style="font-size:13px">If that doesn’t work, tap Change my days or Can’t make it.</span></div>';
+  } else h += '<p class="center sub" style="margin-top:8px">' + (allDone ? 'See you in the Greenskeeper Suite.' : 'We got your request. We’ll email you as soon as your days are confirmed.') + '</p>';
+  h += '<hr class="rule thin"><ul class="status-list">';
+  keys.forEach(function(k){
+    var ok=S.approved.indexOf(k)>=0, wait=S.waitlisted.indexOf(k)>=0;
+    h += '<li><span class="when">'+esc(lbl(k))+'</span><span class="row-r">'+(ch && ch.added.indexOf(k)>=0?'<span class="tag new">New day</span>':'')+'<span class="tag '+(ok?'ok':'wait')+'">'+(ok?'Confirmed':(wait?'Waitlist':'Waiting to confirm'))+'</span>' +
+      (ok?'<button class="link" data-rel="'+k+'">Can’t make it</button>':'') + '</span></li>';
+  });
+  h += '</ul><div class="gap"></div>';
+  if(!S.closed) h += '<button class="btn ghost" id="edit">Change my days</button>';
+  app.innerHTML = h;
+  app.querySelectorAll('[data-rel]').forEach(function(b){
+    b.onclick=function(){ var k=b.dataset.rel; if(!confirm('Give up your seat for '+lbl(k)+'?')) return; b.disabled=true;
+      call('releaseDay', TOKEN, k).then(function(r){ if(r.ok){ S=r; render(); } }); };
+  });
+  var e=document.getElementById('edit'); if(e) e.onclick=function(){ editing=true; render(); };
+}
+
+function renderDeclined(){
+  app.innerHTML = '<h1>Sorry we’ll miss you</h1><p class="center sub" style="margin-top:10px">Thanks for letting us know.</p>' +
+    (S.closed ? '' : '<div class="gap"></div><button class="btn ghost" id="edit">Actually, I can come</button>');
+  var e=document.getElementById('edit'); if(e) e.onclick=function(){ editing=true; S.declined=false; render(); };
+}
+
+load();
+</script>
+</body>
+</html>
